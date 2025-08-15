@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abdul Moiz Khalid - Portfolio</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        color: #fff;
+        scroll-behavior: smooth;
+    }
+    header {
+        position: sticky;
+        top: 0;
+        background: rgba(15, 12, 41, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 1em 2em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+    }
+    header a {
+        color: #0ff;
+        text-decoration: none;
+        margin: 0 10px;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+    header a:hover {
+        color: #ff00ff;
+    }
+    section {
+        padding: 4em 2em;
+        max-width: 1000px;
+        margin: auto;
+    }
+    h1, h2 {
+        text-align: center;
+        color: #0ff;
+    }
+    .skills .skill {
+        margin: 1em 0;
+    }
+    .skills .skill-name {
+        font-weight: bold;
+    }
+    .skills .bar {
+        background: rgba(255,255,255,0.1);
+        border-radius: 20px;
+        overflow: hidden;
+        height: 20px;
+        margin-top: 5px;
+    }
+    .skills .bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #0ff, #ff00ff);
+        width: 0;
+        border-radius: 20px;
+        transition: width 2s ease;
+    }
+    .project, .testimonial {
+        background: rgba(255,255,255,0.05);
+        padding: 1em;
+        border-radius: 15px;
+        margin: 1em 0;
+        transition: transform 0.3s ease;
+    }
+    .project:hover, .testimonial:hover {
+        transform: scale(1.05);
+    }
+    form input, form textarea {
+        width: 100%;
+        padding: 0.8em;
+        margin: 0.5em 0;
+        border: none;
+        border-radius: 10px;
+    }
+    form button {
+        background: linear-gradient(90deg, #0ff, #ff00ff);
+        color: #fff;
+        border: none;
+        padding: 0.8em 2em;
+        cursor: pointer;
+        font-size: 1em;
+        border-radius: 20px;
+        transition: opacity 0.3s ease;
+    }
+    form button:hover {
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">Abdul Moiz Khalid</div>
+    <nav>
+        <a href="#intro">Intro</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="intro">
+    <h1>Abdul Moiz Khalid</h1>
+    <p style="text-align:center;">A Level Cambridge Student | Tech Enthusiast | Artist</p>
+</section>
+
+<section id="skills" class="skills">
+    <h2>Skills</h2>
+    <div class="skill">
+        <div class="skill-name">Python - 90%</div>
+        <div class="bar"><div class="bar-fill" data-percent="90%"></div></div>
+    </div>
+    <div class="skill">
+        <div class="skill-name">Drawing - 85%</div>
+        <div class="bar"><div class="bar-fill" data-percent="85%"></div></div>
+    </div>
+    <div class="skill">
+        <div class="skill-name">Design - 80%</div>
+        <div class="bar"><div class="bar-fill" data-percent="80%"></div></div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects / Activities</h2>
+    <div class="project">
+        <h3>Model United Nations</h3>
+        <p>Participated in various MUN conferences, developing public speaking, debate, and leadership skills.</p>
+    </div>
+</section>
+
+<section id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="testimonial">
+        <p>"Abdul is an incredibly creative and dedicated individual." – Peer</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<script>
+    window.addEventListener('scroll', () => {
+        document.querySelectorAll('.bar-fill').forEach(bar => {
+            let rect = bar.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                bar.style.width = bar.dataset.percent;
+            }
+        });
+    });
+</script>
+</body>
+</html>
